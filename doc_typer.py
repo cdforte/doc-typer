@@ -1,5 +1,5 @@
-# Version 1 - Basic word-by-word typing
-# Initial implementation using pyautogui
+# Version 2 - Letter-by-letter typing
+# Improved realism by typing characters individually
 
 import threading
 import time
@@ -145,7 +145,15 @@ class DocTyperApp:
                     self._finish(f"Stopped at word {index - 1} of {total_words}.")
                     return
 
-                pyautogui.write(word)
+                # Type each character individually
+                for char in word:
+                    if self.stop_requested:
+                        self._finish(f"Stopped at word {index - 1} of {total_words}.")
+                        return
+                    pyautogui.write(char)
+                    time.sleep((seconds_per_word / max(len(word),1)) + (extra_delay / max(len(word),1)))
+
+                # Add space after each word except last
                 if index < total_words:
                     pyautogui.write(" ")
 
